@@ -7,6 +7,8 @@ import { AuthContext } from '../Context/AuthContext';
 import Swal from 'sweetalert2';
 
 const ProductDetails = () => {
+  const { user } = use(AuthContext);
+
   const data = useLoaderData();
   const {
     _id,
@@ -29,7 +31,11 @@ const ProductDetails = () => {
   const [bids, setBids] = useState([]);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/product/bids/${_id}`)
+    fetch(`http://localhost:3000/product/bids/${_id}`, {
+      headers: {
+        authorization: `Bearer ${user.accessToken}`,
+      }
+    })
       .then((res) => res.json())
       .then((data) => {
         console.log(data);
@@ -38,7 +44,7 @@ const ProductDetails = () => {
       .catch((err) => {
         console.log(err);
       });
-  }, [_id]);
+  }, [_id, user]);
 
   // console.log(data)
   // const { user } = useContext(AuthContext);
@@ -46,7 +52,6 @@ const ProductDetails = () => {
   // const [bidPrice, setBidPrice] = useState('');
 
   const bidModalRef = useRef(null);
-  const { user } = use(AuthContext);
 
   const handleBidModalOpen = () => {
     bidModalRef.current.showModal();
@@ -84,10 +89,10 @@ const ProductDetails = () => {
             timer: 1500,
           });
 
-          bidInfo._id = data.insertedId
-          const newBids = [...bids, bidInfo]
-          newBids.sort((a,b) => b.bid_price - a.bid_price)
-          setBids(newBids)
+          bidInfo._id = data.insertedId;
+          const newBids = [...bids, bidInfo];
+          newBids.sort((a, b) => b.bid_price - a.bid_price);
+          setBids(newBids);
         }
       })
       .catch((err) => {

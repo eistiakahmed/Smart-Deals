@@ -7,12 +7,16 @@ const MyBids = () => {
   const [bids, setBids] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // console.log(bids)
+  // console.log('Token', user.accessToken);
 
   useEffect(() => {
     setLoading(true);
-    if(user?.email){
-      fetch(`http://localhost:3000/bids?email=${user.email}`)
+    if (user?.email) {
+      fetch(`http://localhost:3000/bids?email=${user?.email}`,{ 
+        headers: { 
+          authorization: `Bearer ${user.accessToken}`
+        }
+      })
         .then((res) => res.json())
         .then((data) => {
           // console.log('Fetched Bids:', data);
@@ -24,9 +28,7 @@ const MyBids = () => {
           setLoading(false);
         });
     }
-    
-    
-  }, [user?.email]);
+  }, [user]);
 
   const handleDelete = (id) => {
     Swal.fire({
@@ -59,7 +61,6 @@ const MyBids = () => {
     });
   };
 
-
   const thClasses =
     'px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider';
   const tdBaseClasses = 'px-6 py-4 text-sm';
@@ -73,8 +74,6 @@ const MyBids = () => {
       </div>
     );
   }
-
-
 
   return (
     <div className="min-h-screen bg-gray-50 p-4 md:p-8">
@@ -115,7 +114,7 @@ const MyBids = () => {
                       <td className={tdBaseClasses}>
                         <div className="flex items-center">
                           <img
-                            src={bid.buyer_image}
+                            src={bid?.buyer_image}
                             className="h-12 w-12 bg-gray-200 rounded-lg mr-4"
                           />
                           <div>

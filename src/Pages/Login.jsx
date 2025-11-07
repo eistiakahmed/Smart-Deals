@@ -1,46 +1,42 @@
-import React, { use } from 'react';
+import React, { useContext } from 'react';
 import { AuthContext } from '../Context/AuthContext';
+import { useNavigate, Link } from 'react-router';
+import { FcGoogle } from 'react-icons/fc';
 
 const Login = () => {
-  const { signInUser, googleLogin } = use(AuthContext);
+  const { signInUser, googleLogin } = useContext(AuthContext);
+  const navigate = useNavigate();
 
   const handleLogin = (e) => {
     e.preventDefault();
     const email = e.target.email.value;
     const password = e.target.password.value;
 
-    console.log({ email, password });
-
     signInUser(email, password)
-      .then((res) => {
-        console.log(res);
-      })
-      .catch((error) => console.log(error));
+      .then(() => navigate('/'))
+      .catch((error) => console.error(error));
   };
 
-  const handleGoogleLogin = () => { 
+  const handleGoogleLogin = () => {
     googleLogin()
-    .then(res => { 
-      console.log(res.user)
-    })
-    .catch(err => { 
-      console.log(err)
-    })
-  }
+      .then(() => navigate('/'))
+      .catch((err) => console.error(err));
+  };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-purple-100 via-white to-purple-200">
-      <div className="w-full max-w-md bg-white/80 backdrop-blur-xl shadow-xl rounded-2xl p-8">
+    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-purple-50 via-white to-purple-100">
+      <div className="w-full max-w-md bg-white/80 backdrop-blur-xl shadow-2xl rounded-2xl p-8 transform hover:scale-[1.01] transition-all duration-300">
         {/* Header */}
-        <h2 className="text-3xl font-bold text-center text-purple-700 mb-2">
+        <h2 className="text-3xl font-extrabold text-center text-gray-800 mb-1">
           Welcome Back 👋
         </h2>
-        <p className="text-center text-gray-500 mb-8">
-          Please login to your account
+        <p className="text-center text-gray-500 mb-8 text-sm">
+          Sign in to continue your journey with{' '}
+          <span className="font-semibold text-purple-600">Smart Deals</span>
         </p>
 
         {/* Form */}
-        <form onSubmit={handleLogin} className="space-y-6">
+        <form onSubmit={handleLogin} className="space-y-5">
           {/* Email */}
           <div>
             <label
@@ -75,7 +71,7 @@ const Login = () => {
             />
           </div>
 
-          {/* Forgot password */}
+          {/* Forgot Password */}
           <div className="text-right">
             <a
               href="#"
@@ -85,10 +81,10 @@ const Login = () => {
             </a>
           </div>
 
-          {/* Button */}
+          {/* Submit Button */}
           <button
             type="submit"
-            className="w-full py-3 bg-purple-600 text-white rounded-xl font-semibold hover:bg-purple-700 transition-all duration-200 shadow-md hover:shadow-lg"
+            className="w-full py-3 bg-linear-to-r from-purple-600 to-indigo-500 text-white rounded-xl font-semibold shadow-md hover:opacity-90 transition-all duration-200"
           >
             Sign In
           </button>
@@ -100,17 +96,13 @@ const Login = () => {
             <span className="h-px w-1/3 bg-gray-300"></span>
           </div>
 
-          {/* Social Login */}
+          {/* Google Login */}
           <button
-          onClick={handleGoogleLogin}
+            onClick={handleGoogleLogin}
             type="button"
-            className="w-full py-3 flex items-center justify-center gap-2 border border-gray-300 rounded-xl font-medium text-gray-600 hover:bg-gray-100 transition"
+            className="w-full py-3 flex items-center justify-center gap-2 border border-gray-300 rounded-xl font-medium text-gray-700 hover:bg-gray-50 transition-all duration-200"
           >
-            <img
-              src="https://www.svgrepo.com/show/475656/google-color.svg"
-              alt="Google"
-              className="w-5 h-5"
-            />
+            <FcGoogle size={22} />
             Continue with Google
           </button>
         </form>
@@ -118,12 +110,12 @@ const Login = () => {
         {/* Footer */}
         <p className="text-center text-gray-600 mt-6 text-sm">
           Don’t have an account?{' '}
-          <a
-            href="#"
+          <Link
+            to="/register"
             className="text-purple-600 font-medium hover:text-purple-800"
           >
             Sign up
-          </a>
+          </Link>
         </p>
       </div>
     </div>

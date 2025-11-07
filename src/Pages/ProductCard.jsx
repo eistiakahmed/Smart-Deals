@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router';
 
 const ProductCard = ({ deal }) => {
-  console.log(deal);
+  // console.log(deal);
   return (
     <div className="shadow-md bg-white mx-auto p-5 rounded-2xl">
       <div className="">
